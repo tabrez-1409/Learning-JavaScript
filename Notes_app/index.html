@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reminder App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">Remind<span>.</span></div>
+
+        <nav>
+            <a href="#">All Notes</a>
+            <a href="#">Upcoming</a>
+            <a href="#">Completed</a>
+        </nav>
+
+        <button class="add-btn">+ New Reminder</button>
+    </header>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">YOUR PERSONAL SPACE</p>
+                <h1>Remember everything.</h1>
+                <p class="subtitle">
+                    Keep your important tasks and memories organized.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- STATS -->
+        <section class="stats">
+
+            <div class="stat-box">
+                <p>Total Reminders</p>
+                <h2>12</h2>
+            </div>
+
+            <div class="stat-box">
+                <p>Upcoming</p>
+                <h2>05</h2>
+            </div>
+
+            <div class="stat-box">
+                <p>Completed</p>
+                <h2>07</h2>
+            </div>
+
+        </section>
+
+
+        <!-- REMINDER CARDS -->
+        <section class="notes-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Your Reminders</h2>
+                    <p>All your saved notes in one place.</p>
+                </div>
+
+                <button class="filter-btn">All Categories⌄</button>
+            </div>
+
+
+            <div class="notes-grid">
+
+                <!-- CARD 1 -->
+                <article class="note-card">
+
+                    <div class="card-top">
+                        <div class="avatar orange">F</div>
+                        <span class="category orange-text">Personal</span>
+                    </div>
+
+                    <h3>Call Fatima</h3>
+
+                    <p class="description">
+                        Discuss the upcoming project and share
+                        the latest updates.
+                    </p>
+
+                    <div class="card-info">
+                        <span>Person</span>
+                        <strong>Fatima Uma</strong>
+                    </div>
+
+                    <div class="card-info">
+                        <span>Date</span>
+                        <strong>15 Dec 2026</strong>
+                    </div>
+
+                    <div class="card-info">
+                        <span>Time</span>
+                        <strong>10:30 AM</strong>
+                    </div>
+
+                    <div class="card-footer">
+                        <button class="call-btn">☎ Call</button>
+                        <button class="message-btn">Message</button>
+                        <button class="more-btn">•••</button>
+                    </div>
+
+                </article>
+
+
+                <!-- CARD 2 -->
+                <article class="note-card">
+
+                    <div class="card-top">
+                        <div class="avatar purple">J</div>
+                        <span class="category purple-text">Work</span>
+                    </div>
+
+                    <h3>Complete JavaScript</h3>
+
+                    <p class="description">
+                        Practice closures, callbacks and
+                        asynchronous JavaScript.
+                    </p>
+
+                    <div class="card-info">
+                        <span>Task</span>
+                        <strong>Learning</strong>
+                    </div>
+
+                    <div class="card-info">
+                        <span>Date</span>
+                        <strong>16 Dec 2026</strong>
+                    </div>
+
+                    <div class="card-info">
+                        <span>Time</span>
+                        <strong>04:00 PM</strong>
+                    </div>
+
+                    <div class="card-footer">
+                        <button class="call-btn">✓ Done</button>
+                        <button class="message-btn">Edit</button>
+                        <button class="more-btn">•••</button>
+                    </div>
+
+                </article>
+
+
+                <!-- CARD 3 -->
+                <article class="note-card">
+
+                    <div class="card-top">
+                        <div class="avatar teal">A</div>
+                        <span class="category teal-text">Meeting</span>
+                    </div>
+
+                    <h3>Team Meeting</h3>
+
+                    <p class="description">
+                        Discuss the new application design
+                        with the development team.
+                    </p>
+
+                    <div class="card-info">
+                        <span>Person</span>
+                        <strong>Development Team</strong>
+                    </div>
+
+                    <div class="card-info">
+                        <span>Date</span>
+                        <strong>18 Dec 2026</strong>
+                    </div>
+
+                    <div class="card-info">
+                        <span>Time</span>
+                        <strong>11:00 AM</strong>
+                    </div>
+
+                    <div class="card-footer">
+                        <button class="call-btn">✓ Done</button>
+                        <button class="message-btn">Edit</button>
+                        <button class="more-btn">•••</button>
+                    </div>
+
+                </article>
+
+
+                <!-- CARD 4 -->
+                <article class="note-card">
+
+                    <div class="card-top">
+                        <div class="avatar pink">M</div>
+                        <span class="category pink-text">Important</span>
+                    </div>
+
+                    <h3>Pay Electricity Bill</h3>
+
+                    <p class="description">
+                        Remember to pay the monthly
+                        electricity bill.
+                    </p>
+
+                    <div class="card-info">
+                        <span>Category</span>
+                        <strong>Payment</strong>
+                    </div>
+
+                    <div class="card-info">
+                        <span>Date</span>
+                        <strong>20 Dec 2026</strong>
+                    </div>
+
+                    <div class="card-info">
+                        <span>Time</span>
+                        <strong>09:00 AM</strong>
+                    </div>
+
+                    <div class="card-footer">
+                        <button class="call-btn">✓ Done</button>
+                        <button class="message-btn">Edit</button>
+                        <button class="more-btn">•••</button>
+                    </div>
+
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- CREATE REMINDER FORM -->
+        <section class="form-section" id="create-reminder">
+
+            <div class="form-heading">
+                <p class="eyebrow">CREATE SOMETHING NEW</p>
+                <h2>Create a Reminder</h2>
+                <p>Add your details and never forget an important task.</p>
+            </div>
+
+
+            <form class="reminder-form">
+
+                <div class="input-group">
+                    <label for="title">Reminder Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="e.g. Call Fatima"
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        placeholder="Write something you want to remember..."
+                    ></textarea>
+                </div>
+
+
+                <div class="input-row">
+
+                    <div class="input-group">
+                        <label for="person">Person / Contact Name</label>
+                        <input
+                            type="text"
+                            id="person"
+                            placeholder="Enter person's name"
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="category">Category</label>
+                        <select id="category">
+                            <option value="">Select Category</option>
+                            <option>Personal</option>
+                            <option>Work</option>
+                            <option>Call</option>
+                            <option>Meeting</option>
+                            <option>Important</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <div class="input-row">
+
+                    <div class="input-group">
+                        <label for="date">Reminder Date</label>
+                        <input type="date" id="date">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="time">Reminder Time</label>
+                        <input type="time" id="time">
+                    </div>
+
+                </div>
+
+
+                <div class="input-group">
+                    <label for="priority">Priority</label>
+                    <select id="priority">
+                        <option value="">Select Priority</option>
+                        <option>Low</option>
+                        <option>Medium</option>
+                        <option>High</option>
+                    </select>
+                </div>
+
+
+                <div class="form-actions">
+                    <button type="reset" class="cancel-btn">
+                        Clear Form
+                    </button>
+
+                    <button type="submit" class="submit-btn">
+                        + Create Reminder
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
