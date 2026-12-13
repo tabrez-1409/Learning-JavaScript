@@ -204,8 +204,241 @@ submitButton.textContent = "+ Create Reminder";
 formActions.append(clearButton, submitButton);
 
 
-form.append(titlediv, descriptionGroup, firstRow, secondRow,
-    priorityGroup,
-    formActions)
+form.append(titlediv, descriptionGroup, firstRow, secondRow, priorityGroup, formActions);
 
 formsec.append(form);
+
+function saveToLocalStorage(obj) {
+    if (localStorage.getItem("task") === null) {
+        let oldTask = [];
+        oldTask.push(obj);
+        localStorage.setItem("task", JSON.stringify(oldTask));
+
+    } else {
+        let oldTask = localStorage.getItem("task");
+        oldTask = JSON.parse(oldTask);
+        oldTask.push(obj);
+        localStorage.setItem("task", JSON.stringify(oldTask));
+    }
+}
+
+
+//form submition
+form.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+    //form validation
+    // Get input values
+    let titleValue = titleInput.value.trim();
+    let descriptionValue = descriptionInput.value.trim();
+    let personValue = personInput.value.trim();
+
+    let categoryValue = categorySelect.value;
+    let priorityValue = prioritySelect.value;
+
+    let dateValue = dateInput.value;
+    let timeValue = timeInput.value;
+
+    // Validate fields
+    if (titleValue === "") {
+        alert("Please enter a title");
+        return;
+    }
+
+    if (descriptionValue === "") {
+        alert("Please enter a description");
+        return;
+    }
+
+    if (personValue === "") {
+        alert("Please enter a person name");
+        return;
+    }
+
+    if (categoryValue === "") {
+        alert("Please select a category");
+        return;
+    }
+
+    if (priorityValue === "") {
+        alert("Please select a priority");
+        return;
+    }
+
+    if (dateValue === "") {
+        alert("Please select a date");
+        return;
+    }
+
+    if (timeValue === "") {
+        alert("Please select a time");
+        return;
+    }
+
+    // If everything is valid
+    console.log("Form is valid!");
+
+    saveToLocalStorage({
+        titleValue,
+        descriptionValue,
+        personValue,
+        categoryValue,
+        priorityValue,
+        dateValue,
+        timeValue,
+    })
+    form.reset();
+    formsec.style.display = "none"
+});
+
+//ShowCards
+
+function ShowCards() {
+    let allTask = JSON.parse(localStorage.getItem("task"));
+
+    allTask.forEach(function (task,index) {
+
+        // Select the container where cards will appear
+        let cardContainer = document.querySelector(".notes-grid");
+
+        // Create article
+        let card = document.createElement("article");
+        card.classList.add("note-card");
+
+        // ===== CARD TOP =====
+
+        let cardTop = document.createElement("div");
+        cardTop.classList.add("card-top");
+
+        // Avatar
+        let avatar = document.createElement("div");
+        avatar.classList.add("avatar", "orange");
+        let person = task.personValue;
+        avatar.textContent = person[0].toUpperCase();
+
+        // Category
+        let category = document.createElement("span");
+        category.classList.add("category", "orange-text");
+        category.textContent = task.categoryValue;
+
+        cardTop.append(avatar, category);
+
+        // ===== TITLE =====
+
+        let title = document.createElement("h3");
+        title.textContent = task.titleValue;
+
+        // ===== DESCRIPTION =====
+
+        let description = document.createElement("p");
+        description.classList.add("description");
+        description.textContent = task.descriptionValue;
+
+        // ===== CARD INFO =====
+
+        // Person
+        let personInfo = document.createElement("div");
+        personInfo.classList.add("card-info");
+
+        let personLabel = document.createElement("span");
+        personLabel.textContent = "Person";
+
+        let personName = document.createElement("strong");
+        personName.textContent = task.personValue;
+
+        personInfo.append(personLabel, personName);
+
+        // Date
+        let dateInfo = document.createElement("div");
+        dateInfo.classList.add("card-info");
+
+        let dateLabel = document.createElement("span");
+        dateLabel.textContent = "Date";
+
+        let dateValue = document.createElement("strong");
+        dateValue.textContent = task.dateValue;
+
+        dateInfo.append(dateLabel, dateValue);
+
+        // Time
+        let timeInfo = document.createElement("div");
+        timeInfo.classList.add("card-info");
+
+        let timeLabel = document.createElement("span");
+        timeLabel.textContent = "Time";
+
+        let timeValue = document.createElement("strong");
+        timeValue.textContent = task.timeValue;
+
+        timeInfo.append(timeLabel, timeValue);
+
+        // ===== CARD FOOTER =====
+
+        let cardFooter = document.createElement("div");
+        cardFooter.classList.add("card-footer");
+
+        // Done button
+        let doneButton = document.createElement("button");
+        doneButton.classList.add("done-btn");
+        doneButton.textContent = "✓ Done";
+        doneButton.style.display = "none";
+
+        // Edit button
+        let editButton = document.createElement("button");
+        editButton.classList.add("edit-btn");
+        editButton.textContent = "Edit";
+        editButton.style.display = "none";
+
+        // More button
+        let moreButton = document.createElement("button");
+        moreButton.classList.add("more-btn");
+        moreButton.textContent = "•••";
+
+        let toggle = false;
+
+        moreButton.addEventListener("click", function () {
+
+            if (toggle === false) {
+                doneButton.style.display = "inline-block";
+                editButton.style.display = "inline-block";
+
+                toggle = true;
+
+            } else {
+                doneButton.style.display = "none";
+                editButton.style.display = "none";
+
+                toggle = false;
+            }
+        });
+
+        cardFooter.append(doneButton, editButton, moreButton);
+
+        // Delete Cards
+
+        doneButton.addEventListener("click", function(){
+            card.remove();
+            allTask.splice(index,1);
+            localStorage.setItem("task", JSON.stringify(allTask));
+        });
+
+        // ===== APPEND EVERYTHING =====
+
+        card.append(
+            cardTop,
+            title,
+            description,
+            personInfo,
+            dateInfo,
+            timeInfo,
+            cardFooter
+        );
+
+        // Add card to dashboard
+        cardContainer.append(card);
+
+    })
+}
+
+ShowCards()
+

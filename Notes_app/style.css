@@ -268,12 +268,12 @@ button {
     font-size: 11px;
 }
 
-.call-btn {
+.done-btn {
     background: #111;
     color: white;
 }
 
-.message-btn {
+.edit-btn {
     background: transparent;
     color: #ccc;
 }
@@ -287,6 +287,7 @@ button {
 /* FORM SECTION */
 
 .form-section {
+    display: none;
     margin-top: 100px;
     background: #292929;
     border: 1px solid #414141;
