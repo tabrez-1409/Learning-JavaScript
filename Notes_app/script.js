@@ -410,6 +410,9 @@ form.addEventListener("submit", function (event) {
 // 7. SHOW CARDS
 // =====================================
 
+//number of completed task
+let complete = 0;
+
 function ShowCards() {
 
     let allTask = JSON.parse(localStorage.getItem("task")) || [];
@@ -593,6 +596,7 @@ function ShowCards() {
 
         doneButton.addEventListener("click", function () {
 
+            complete = complete + 1;
             // Remove reminder from array
 
             allTask.splice(index, 1);
@@ -685,3 +689,28 @@ function ShowCards() {
 // =====================================
 
 ShowCards();
+
+//Total number of reminder
+
+let totalTAsk = JSON.parse(localStorage.getItem("task")) || [];
+let size = totalTAsk.length;
+
+let stats = document.querySelector(".stats");
+
+let taskCount = document.createElement("div");
+taskCount.classList.add("stat-box");
+let taskp = document.createElement("p");
+let taskh2 = document.createElement("h2");
+taskp.textContent = "Total Reminders";
+taskh2.textContent = size;
+taskCount.append(taskp, taskh2);
+stats.append(taskCount);
+
+let taskComplt = document.createElement("div");
+taskComplt.classList.add("stat-box");
+let taskcompltp = document.createElement("p");
+let taskcomplth2 = document.createElement("h2");
+taskcompltp.textContent = "Total Complition";
+taskcomplth2.textContent = complete;
+taskComplt.append(taskcompltp, taskcomplth2);
+stats.append(taskComplt);
