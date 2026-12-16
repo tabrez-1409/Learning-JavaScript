@@ -170,6 +170,22 @@ button:hover {
     object-fit: cover;
 }
 
+
+.delete-btn {
+    background: #e63946;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 5px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #c1121f;
+}
+
+
 /* Responsive Design */
 @media (max-width: 768px) {
 
